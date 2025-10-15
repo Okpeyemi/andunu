@@ -1,10 +1,29 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { FormEvent, useState } from "react";
 
 export function FinalCTASection() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("error");
+      return;
+    }
+    try {
+      setStatus("loading");
+      // TODO: Replace with your real API endpoint or integration
+      await new Promise((r) => setTimeout(r, 900));
+      setStatus("success");
+    } catch (err) {
+      setStatus("error");
+    }
+  };
   return (
-    <section className="bg-background py-12 sm:py-16 lg:py-24">
+    <section id="get-started" className="bg-background py-12 sm:py-16 lg:py-24">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-primary pattern-grid"
@@ -32,23 +51,52 @@ export function FinalCTASection() {
             >
               Inscrivez-vous gratuitement et planifiez votre premier repas.
             </motion.p>
-            <motion.div
-              className="mt-8"
+            <motion.form
+              onSubmit={onSubmit}
+              className="mt-8 mx-auto w-full max-w-xl flex flex-col sm:flex-row items-center gap-3"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Entrez votre adresse email"
+                className="w-full rounded-full px-5 py-3 text-sm sm:text-base outline-none border border-background/30 bg-background text-primary placeholder:text-primary/70 focus:ring-2 focus:ring-background/70"
+              />
               <motion.button
-                type="button"
-                className="inline-flex items-center justify-center rounded-full bg-background text-primary px-5 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base lg:text-lg font-semibold cursor-pointer shadow-lg"
+                type="submit"
+                disabled={status === "loading"}
+                className="inline-flex items-center justify-center rounded-full bg-background text-primary px-5 sm:px-6 py-3 text-sm sm:text-base font-semibold cursor-pointer shadow-lg disabled:opacity-70"
                 whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 400, damping: 17 }}
               >
-                S&apos;inscrire maintenant
+                {status === "loading" ? "Envoi..." : "S'inscrire"}
               </motion.button>
-            </motion.div>
+            </motion.form>
+
+            {status === "success" && (
+              <motion.p
+                className="mt-3 text-sm text-background"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                Merci ! Nous vous contacterons très vite.
+              </motion.p>
+            )}
+            {status === "error" && (
+              <motion.p
+                className="mt-3 text-sm text-background"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                Veuillez entrer une adresse email valide.
+              </motion.p>
+            )}
           </div>
         </motion.div>
       </div>

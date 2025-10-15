@@ -50,37 +50,37 @@ export function Hero() {
   const floatingImages = [
     {
       src: "/attieke.jpg",
-      className: "hidden sm:block absolute top-8 left-4 md:left-10 xl:left-20 rotate-[-6deg] z-0",
+      className: "hidden sm:block absolute max-lg:-top-40 max-xl:-top-30 top-8 left-4 md:left-10 xl:left-20 rotate-[-6deg] z-0",
       delay: 0.2,
       parallaxStrength: 15, // How much it moves
     },
     {
       src: "/salade.jpg",
-      className: "hidden sm:block absolute top-8 right-4 md:right-10 xl:right-20 rotate-[6deg] z-0",
+      className: "hidden sm:block absolute max-lg:-top-40 max-xl:-top-30 top-8 right-4 md:right-10 xl:right-20 rotate-[6deg] z-0",
       delay: 0.3,
       parallaxStrength: 20,
     },
     {
       src: "/plat-de-riz.jpg",
-      className: "hidden lg:block absolute top-1/2 -translate-y-1/2 left-0 sm:left-2 md:left-6 xl:left-10 rotate-[4deg] z-[5]",
+      className: "hidden lg:block absolute top-1/2 -translate-y-1/2 left-0 sm:left-2 md:-left-10 xl:left-10 rotate-[4deg] z-[5]",
       delay: 0.4,
       parallaxStrength: 25,
     },
     {
       src: "/plat-de-spaghetti.jpg",
-      className: "hidden lg:block absolute top-1/2 -translate-y-1/2 right-0 sm:right-2 md:right-6 xl:right-10 rotate-[-4deg] z-[5]",
+      className: "hidden lg:block absolute top-1/2 -translate-y-1/2 right-0 sm:right-2 md:-right-10 xl:right-10 rotate-[-4deg] z-[5]",
       delay: 0.5,
       parallaxStrength: 22,
     },
     {
       src: "/plat-de-tchep.jpg",
-      className: "hidden md:block absolute bottom-8 right-6 xl:right-16 rotate-[2deg] z-0",
+      className: "hidden md:block absolute max-xl:-bottom-30 bottom-8 right-6 xl:right-16 rotate-[2deg] z-0",
       delay: 0.6,
       parallaxStrength: 18,
     },
     {
       src: "/livraison.jpg",
-      className: "hidden md:block absolute bottom-8 left-6 xl:left-16 rotate-[-2deg] z-0",
+      className: "hidden md:block absolute max-xl:-bottom-30 bottom-8 left-6 xl:left-16 rotate-[-2deg] z-0",
       delay: 0.7,
       parallaxStrength: 16,
     },
@@ -185,15 +185,15 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <motion.button
-              type="button"
+            <motion.a
+              href="#get-started"
               className="inline-flex items-center justify-center rounded-full bg-primary text-background px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold cursor-pointer shadow-lg"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
               Commencer maintenant
-            </motion.button>
+            </motion.a>
           </motion.div>
         </div>
       </div>
